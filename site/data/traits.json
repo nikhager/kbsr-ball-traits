@@ -1349,7 +1349,7 @@
                 "III": {
                     "value": "+50% energy regen until first Ultimate charged",
                     "icon": "images/icons/full-firepower-iii.webp",
-                    "seenOn": "LAST GAME Akashi 0336"
+                    "seenOn": "LAST GAME Akashi 0336; LG Kagami and ZONE Kagami Collection reported via form, unconfirmed"
                 }
             },
             "collections": [
@@ -1359,6 +1359,12 @@
                 {
                     "name": "LAST GAME Akashi",
                     "pickup": true
+                },
+                {
+                    "name": "LG Kagami"
+                },
+                {
+                    "name": "ZONE Kagami Collection"
                 }
             ],
             "effectSource": "Tier III"
