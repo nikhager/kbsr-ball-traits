@@ -13,6 +13,7 @@
         "LAST GAME Akashi Collection",
         "LAST GAME Aomine",
         "LAST GAME Aomine Peerless",
+        "LAST GAME Kagami Collection",
         "LAST GAME Kise",
         "LAST GAME Kise Peerless",
         "LAST GAME Midorima",
@@ -332,6 +333,9 @@
                 {
                     "name": "LAST GAME Midorima",
                     "pickup": true
+                },
+                {
+                    "name": "SP Akashi Collection"
                 }
             ],
             "effectSource": "Tier III"
@@ -910,6 +914,9 @@
                 },
                 {
                     "name": "Jason Silver"
+                },
+                {
+                    "name": "LAST GAME Kagami Collection"
                 }
             ],
             "effectSource": "Tier III"
@@ -1399,6 +1406,9 @@
                 },
                 {
                     "name": "ZONE Kagami Collection"
+                },
+                {
+                    "name": "LAST GAME Kagami Collection"
                 }
             ],
             "effectSource": "Tier III"
