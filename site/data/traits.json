@@ -1,5 +1,5 @@
 {
-    "updated": "2026-11-28",
+    "updated": "2026-12-06",
     "collections": [
         "Akashi Collection",
         "Autumn Moon",
@@ -1338,7 +1338,7 @@
             "tags": [
                 "Energy"
             ],
-            "effect": "Increases energy regen by +40% until the first Ultimate is fully charged.",
+            "effect": "Increases energy regen by +50% until the first Ultimate is fully charged.",
             "trainingCamp": "",
             "tiers": {
                 "II": {
@@ -1347,9 +1347,9 @@
                     "seenOn": "Diviner Midorima 423"
                 },
                 "III": {
-                    "value": "",
-                    "icon": null,
-                    "seenOn": ""
+                    "value": "+50% energy regen until first Ultimate charged",
+                    "icon": "images/icons/full-firepower-iii.webp",
+                    "seenOn": "LAST GAME Akashi 0336; LG Kagami and ZONE Kagami Collection reported via form, unconfirmed"
                 }
             },
             "collections": [
@@ -1359,9 +1359,15 @@
                 {
                     "name": "LAST GAME Akashi",
                     "pickup": true
+                },
+                {
+                    "name": "LG Kagami"
+                },
+                {
+                    "name": "ZONE Kagami Collection"
                 }
             ],
-            "effectSource": "Tier II"
+            "effectSource": "Tier III"
         }
     ]
 }
