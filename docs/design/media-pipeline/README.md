@@ -14,6 +14,8 @@ Screenshots are taken on an iPhone and logged by Claude into the trait database 
 
 ## Goals
 
+**Principle:** capture is manual (screenshots by hand, then one upload), and everything after the upload is automated. Once a raw screenshot is in storage, the back end classifies, logs, dedupes and files it without the owner sorting anything.
+
 - **Phone-first:** pick any number of photos from the camera roll and upload in one go.
 - **Hands-off logging:** new uploads get processed, logged, filed and deduped without the owner sorting anything.
 - **Claude sees the real image**, so it can read icon-only traits and crop icons for the site.
