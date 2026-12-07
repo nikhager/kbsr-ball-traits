@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-06",
+    "updated": "2026-12-07",
     "collections": [
         "Akashi Collection",
         "Autumn Moon",
@@ -876,6 +876,9 @@
                 {
                     "name": "LAST GAME Akashi Collection",
                     "pickup": true
+                },
+                {
+                    "name": "Cherry Blossoms Dancing"
                 }
             ],
             "effectSource": "Tier III"
@@ -974,7 +977,7 @@
             "tags": [
                 "Block"
             ],
-            "effect": "Increases Block Range by +0.15. Further increases Block Range by +0.15 when matched against SG or PG.",
+            "effect": "Increases Block Range by +0.2. Further increases Block Range by +0.15 when matched against SG or PG.",
             "trainingCamp": "",
             "tiers": {
                 "II": {
@@ -983,9 +986,9 @@
                     "seenOn": "Jason Silver 362"
                 },
                 "III": {
-                    "value": "",
+                    "value": "+0.2; +0.15 more vs SG/PG",
                     "icon": "images/icons/perimeter-lockdown-iii.webp",
-                    "seenOn": "Graffiti Master (top-player cabinet, no tooltip)"
+                    "seenOn": "Graffiti Master 292"
                 }
             },
             "collections": [
@@ -1011,7 +1014,7 @@
                     "name": "LAST GAME Akashi Collection"
                 }
             ],
-            "effectSource": "Tier II"
+            "effectSource": "Tier III"
         },
         {
             "id": "swift-zone-defense",
@@ -1041,6 +1044,9 @@
                 },
                 {
                     "name": "LAST GAME Murasakibara Peerless"
+                },
+                {
+                    "name": "Cherry Blossoms Dancing"
                 }
             ],
             "effectSource": "Tier III"
@@ -1098,13 +1104,13 @@
             "tags": [
                 "Contest"
             ],
-            "effect": "Increases base Shot Contest. Each contest that forces a miss stacks Contest Rate (3x) until the opponent scores.",
-            "trainingCamp": "Base Contest Rate increase is doubled; stacking is doubled when the opponent misses.",
+            "effect": "Base Guarding Shot Contest +1%. Each successful contest against an opponent's shot grants +0.2, up to 5 stacks. If the opponent scores through pressure, additionally increases it by 1%.",
+            "trainingCamp": "Base Guarding Contest Rate increase is doubled. Stacking Contest Rate effects are doubled. Bonus from opponent scoring through pressure is also doubled.",
             "tiers": {
                 "II": {
-                    "value": "",
+                    "value": "+1% base Contest; +0.2 per successful contest (5x); +1% if opponent scores through pressure",
                     "icon": null,
-                    "seenOn": ""
+                    "seenOn": "LAST GAME Aomine Peerless 388"
                 },
                 "III": {
                     "value": "",
@@ -1118,9 +1124,12 @@
                 },
                 {
                     "name": "LAST GAME Akashi"
+                },
+                {
+                    "name": "LAST GAME Aomine Peerless"
                 }
             ],
-            "effectSource": ""
+            "effectSource": "Tier II"
         },
         {
             "id": "two-arm-block",
@@ -1305,7 +1314,7 @@
                 "Dunk",
                 "Rebound"
             ],
-            "effect": "Each dunk or layup increases the Competition Value of the next Rebound by +2. Each rebound increases the accuracy of the next dunk or layup by 2%.",
+            "effect": "Each dunk or layup increases the Competition Value of the next Rebound by +2.5. Each rebound increases the accuracy of the next dunk or layup by 2.5%.",
             "trainingCamp": "",
             "tiers": {
                 "II": {
@@ -1314,9 +1323,9 @@
                     "seenOn": "ZONE Mura, Jason Silver 379, ZONE Aomine 394, LAST GAME Mura 287"
                 },
                 "III": {
-                    "value": "",
+                    "value": "+2.5 rebound Competition Value / +2.5% dunk & layup accuracy",
                     "icon": "images/icons/interior-inspire-iii.webp",
-                    "seenOn": "ZONE Mura (top-player cabinet, no tooltip)"
+                    "seenOn": "ZONE Mura 483"
                 }
             },
             "collections": [
@@ -1333,7 +1342,7 @@
                     "name": "LAST GAME Murasakibara"
                 }
             ],
-            "effectSource": "Tier II"
+            "effectSource": "Tier III"
         },
         {
             "id": "first-victor",
