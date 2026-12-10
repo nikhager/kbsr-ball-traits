@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-06",
+    "updated": "2026-12-09",
     "collections": [
         "Akashi Collection",
         "Autumn Moon",
@@ -89,6 +89,9 @@
                 },
                 {
                     "name": "ZONE Atsushi Murasakibara"
+                },
+                {
+                    "name": "LAST GAME Murasakibara Peerless"
                 }
             ],
             "effectSource": "Tier III"
@@ -142,6 +145,9 @@
                 },
                 {
                     "name": "Wave Rider"
+                },
+                {
+                    "name": "Campus Rookie"
                 }
             ],
             "effectSource": "Tier III"
@@ -744,6 +750,9 @@
                 },
                 {
                     "name": "LAST GAME Akashi Collection"
+                },
+                {
+                    "name": "ZONE Atsushi Murasakibara"
                 }
             ],
             "effectSource": "Tier III"
@@ -917,6 +926,9 @@
                 },
                 {
                     "name": "LAST GAME Kagami Collection"
+                },
+                {
+                    "name": "LAST GAME Aomine Peerless"
                 }
             ],
             "effectSource": "Tier III"
