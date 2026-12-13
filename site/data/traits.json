@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-09",
+    "updated": "2026-12-12",
     "collections": [
         "Akashi Collection",
         "Autumn Moon",
@@ -1230,7 +1230,7 @@
                 "III": {
                     "value": "+0.3 range in winning box-out",
                     "icon": "images/icons/position-advantage-iii.webp",
-                    "seenOn": "Autumn Moon 299"
+                    "seenOn": "Autumn Moon 299, LG Mura Peerless 296"
                 }
             },
             "collections": [
@@ -1239,6 +1239,9 @@
                 },
                 {
                     "name": "Autumn Moon"
+                },
+                {
+                    "name": "LAST GAME Murasakibara Peerless"
                 }
             ]
         },
