@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-12",
+    "updated": "2026-12-14",
     "collections": [
         "Akashi Collection",
         "Autumn Moon",
@@ -750,9 +750,6 @@
                 },
                 {
                     "name": "LAST GAME Akashi Collection"
-                },
-                {
-                    "name": "ZONE Atsushi Murasakibara"
                 }
             ],
             "effectSource": "Tier III"
@@ -803,6 +800,9 @@
                 },
                 {
                     "name": "Kise Collection"
+                },
+                {
+                    "name": "ZONE Atsushi Murasakibara"
                 }
             ],
             "effectSource": "Tier III"
