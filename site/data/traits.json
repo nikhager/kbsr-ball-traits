@@ -885,6 +885,9 @@
                 {
                     "name": "LAST GAME Akashi Collection",
                     "pickup": true
+                },
+                {
+                    "name": "Cherry Blossoms Dancing"
                 }
             ],
             "effectSource": "Tier III"
@@ -1053,6 +1056,9 @@
                 },
                 {
                     "name": "LAST GAME Murasakibara Peerless"
+                },
+                {
+                    "name": "Cherry Blossoms Dancing"
                 }
             ],
             "effectSource": "Tier III"
@@ -1130,6 +1136,9 @@
                 },
                 {
                     "name": "LAST GAME Akashi"
+                },
+                {
+                    "name": "LAST GAME Aomine Peerless"
                 }
             ],
             "effectSource": ""
