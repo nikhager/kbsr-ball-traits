@@ -58,7 +58,7 @@ main{padding-block:16px 40px}
 .cols mark{background:var(--accent-bg);color:var(--fg);border-radius:4px;padding:0 3px}
 .cols .pick{color:var(--pick);font-weight:700;cursor:help}
 .cols .pick mark{color:inherit}
-.cols .col-link{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left;text-decoration:underline dotted;text-decoration-color:var(--line);text-underline-offset:3px}
+.cols .col-link{display:inline;font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left;text-decoration:underline dotted;text-decoration-color:var(--line);text-underline-offset:3px}
 .cols .col-link:hover{text-decoration-color:currentColor}
 .cols .col-link[aria-pressed="true"]{text-decoration:none}
 .cols .col-link:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-radius:4px}

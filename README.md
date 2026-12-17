@@ -9,7 +9,7 @@ The game has no public wiki, and trait details only show up in in-game tooltips.
 
 ## Features
 - Filter by objective: each shot type (3PT, Mid-Range, Close-Range, Layup, Dunk), Steal, Block, Contest, Rebound, Energy and more
-- Filter by ball collection, with match counts on each filter
+- Filter by ball collection from the dropdown or by tapping a collection on any card (tap again to clear), with match counts on each filter
 - Search trait names and effects
 - Icons for each tier, so you can recognize traits in the auction at a glance
 - Cards line up row by row, so icons and values are easy to compare side by side
