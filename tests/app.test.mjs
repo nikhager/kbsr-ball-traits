@@ -49,7 +49,7 @@ function loadApp() {
         setTimeout: () => 0,
     };
     vm.createContext(sandbox);
-    vm.runInContext(APP + "\n;globalThis.__app = { cardTags, slugify, card, state, TAGS, SHOTS, matchesQuery, pickupsFirst };", sandbox);
+    vm.runInContext(APP + "\n;globalThis.__app = { cardTags, slugify, card, state, TAGS, SHOTS, matchesQuery, pickupsFirst, nextCol };", sandbox);
     return sandbox.__app;
 }
 
@@ -99,7 +99,8 @@ test("Found on highlights the selected collection", () => {
     const app = loadApp();
     app.state.col = "Nash";
     const cols = app.card(trait()).find("cols");
-    const marks = cols.children.filter(c => typeof c !== "string" && c.tag === "mark");
+    const links = cols.children.filter(c => typeof c !== "string" && c.tag === "button");
+    const marks = links.flatMap(b => b.children.filter(c => typeof c !== "string" && c.tag === "mark"));
     assert.equal(marks.length, 1);
     assert.equal(marks[0].textContent, "Nash");
     assert.equal(cols.textContent, "Found on: Akashi Collection · Nash");
@@ -109,7 +110,7 @@ test("Found on lists pickup collections first, in bold", () => {
     const { card } = loadApp();
     const cols = card(trait({ collections: [{ name: "Akashi Collection" }, { name: "Nash", pickup: true }, { name: "Seirin Spirit" }] })).find("cols");
     assert.equal(cols.textContent, "Found on: Nash (pickup) · Akashi Collection · Seirin Spirit");
-    assert.deepEqual(cols.texts(), ["Found on:", " ", "Nash", " (pickup)", " · Akashi Collection · Seirin Spirit"]);
+    assert.deepEqual(cols.texts(), ["Found on:", " ", "Nash", " (pickup)", " · ", "Akashi Collection", " · ", "Seirin Spirit"]);
     assert.ok(!cols.textContent.includes("★"));
     const pick = cols.find("pick");
     assert.equal(pick.tag, "strong");
@@ -142,7 +143,25 @@ test("a highlighted collection can also be a pickup", () => {
     const cols = app.card(trait({ collections: [{ name: "Akashi Collection", pickup: true }, { name: "Nash" }] })).find("cols");
     assert.equal(cols.textContent, "Found on: Akashi Collection (pickup) · Nash");
     const pick = cols.find("pick");
-    assert.equal(pick.children.filter(c => typeof c !== "string" && c.tag === "mark").length, 1);
+    assert.equal(pick.find("col-link").children.filter(c => typeof c !== "string" && c.tag === "mark").length, 1);
+});
+
+test("each Found on collection is a button that filters by it", () => {
+    const app = loadApp();
+    app.state.col = "Nash";
+    const cols = app.card(trait()).find("cols");
+    const links = cols.children.filter(c => typeof c !== "string" && c.tag === "button");
+    assert.deepEqual(links.map(b => b.attrs["data-col"]), ["Akashi Collection", "Nash"]);
+    assert.deepEqual(links.map(b => b.attrs.type), ["button", "button"]);
+    assert.deepEqual(links.map(b => b.attrs["aria-pressed"]), ["false", "true"]);
+    assert.ok(links.every(b => b.className === "col-link"));
+});
+
+test("tapping a collection selects it, tapping it again clears it, another switches", () => {
+    const { nextCol } = loadApp();
+    assert.equal(nextCol("", "Nash"), "Nash");
+    assert.equal(nextCol("Nash", "Nash"), "");
+    assert.equal(nextCol("Nash", "Akashi Collection"), "Akashi Collection");
 });
 
 test("search matches the name, an alias or the effect", () => {
