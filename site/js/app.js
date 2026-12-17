@@ -67,7 +67,11 @@ function buildControls() {
         track("found-on-" + (state.col ? slugify(state.col) : "all"));
         render();
         const again = document.getElementById(id);
-        if (again) window.scrollBy(0, again.querySelector(".cols").getBoundingClientRect().top - before);
+        const nb = again && [...again.querySelectorAll("button.col-link")].find(x => x.dataset.col === b.dataset.col);
+        if (nb) {
+            window.scrollBy(0, nb.getBoundingClientRect().top - before);
+            nb.focus({ preventScroll: true });
+        }
     });
     $("q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); render(); });
     window.addEventListener("hashchange", () => { readHash(); render(); });
@@ -109,9 +113,10 @@ function card(t) {
         ordered.forEach((c, i) => {
             if (i) parts.push(" · ");
             const on = c.name === state.col;
+            const action = on ? "Tap to show all collections" : `Tap to show only ${c.name} traits`;
             const name = el("button", {
                 class: "col-link", type: "button", "data-col": c.name, "aria-pressed": String(on),
-                title: on ? "Show all collections" : `Show only ${c.name} traits`,
+                title: c.pickup === true ? `Pickup trait for this box. ${action}` : action,
             }, on ? el("mark", {}, c.name) : c.name);
             parts.push(c.pickup === true
                 ? el("strong", { class: "pick", title: "Pickup trait for this box" }, name, el("span", { class: "sr-only" }, " (pickup)"))
