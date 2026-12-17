@@ -55,6 +55,20 @@ function buildControls() {
         track("collection-" + (state.col ? slugify(state.col) : "all"));
         render();
     });
+    // One listener for every "Found on" link. The tapped card stays under the finger
+    // while the grid re-renders around it.
+    $("grid").addEventListener("click", e => {
+        const b = e.target.closest("button.col-link");
+        if (!b) return;
+        const id = b.closest("article").id;
+        const before = b.getBoundingClientRect().top;
+        state.col = nextCol(state.col, b.dataset.col);
+        sel.value = state.col;
+        track("found-on-" + (state.col ? slugify(state.col) : "all"));
+        render();
+        const again = document.getElementById(id);
+        if (again) window.scrollBy(0, again.querySelector(".cols").getBoundingClientRect().top - before);
+    });
     $("q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); render(); });
     window.addEventListener("hashchange", () => { readHash(); render(); });
 }
@@ -68,6 +82,8 @@ const matchesQuery = (t, q) => !q || [t.name, ...aliasesOf(t), t.effect].join(" 
 const isPickupIn = (t, col) => t.collections.some(c => c.name === col && c.pickup === true);
 const pickupsFirst = (list, col) => !col ? list
     : [...list.filter(t => isPickupIn(t, col)), ...list.filter(t => !isPickupIn(t, col))];
+// Tapping a collection in "Found on" filters by it; tapping the selected one again clears it.
+const nextCol = (current, clicked) => current === clicked ? "" : clicked;
 
 function card(t) {
     const aliases = aliasesOf(t);
@@ -92,7 +108,11 @@ function card(t) {
         const ordered = [...t.collections.filter(c => c.pickup === true), ...t.collections.filter(c => c.pickup !== true)];
         ordered.forEach((c, i) => {
             if (i) parts.push(" · ");
-            const name = c.name === state.col ? el("mark", {}, c.name) : c.name;
+            const on = c.name === state.col;
+            const name = el("button", {
+                class: "col-link", type: "button", "data-col": c.name, "aria-pressed": String(on),
+                title: on ? "Show all collections" : `Show only ${c.name} traits`,
+            }, on ? el("mark", {}, c.name) : c.name);
             parts.push(c.pickup === true
                 ? el("strong", { class: "pick", title: "Pickup trait for this box" }, name, el("span", { class: "sr-only" }, " (pickup)"))
                 : name);
