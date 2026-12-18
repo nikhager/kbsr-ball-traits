@@ -1,10 +1,11 @@
 {
-    "updated": "2026-12-16",
+    "updated": "2026-12-17",
     "collections": [
         "Akashi Collection",
         "Autumn Moon",
         "Campus Rookie",
         "Cherry Blossoms Dancing",
+        "Christmas Eve",
         "Diviner Midorima Collection",
         "Graffiti Master",
         "Jason Silver",
@@ -92,6 +93,9 @@
                 },
                 {
                     "name": "LAST GAME Murasakibara Peerless"
+                },
+                {
+                    "name": "Christmas Eve"
                 }
             ],
             "effectSource": "Tier III"
@@ -148,6 +152,12 @@
                 },
                 {
                     "name": "Campus Rookie"
+                },
+                {
+                    "name": "Christmas Eve"
+                },
+                {
+                    "name": "ZONE Atsushi Murasakibara"
                 }
             ],
             "effectSource": "Tier III"
@@ -621,6 +631,9 @@
                 },
                 {
                     "name": "ZONE Aomine Collection"
+                },
+                {
+                    "name": "Christmas Eve"
                 }
             ],
             "effectSource": "Tier III"
@@ -803,6 +816,9 @@
                 },
                 {
                     "name": "ZONE Atsushi Murasakibara"
+                },
+                {
+                    "name": "Christmas Eve"
                 }
             ],
             "effectSource": "Tier III"
@@ -846,6 +862,9 @@
                 },
                 {
                     "name": "LAST GAME Akashi"
+                },
+                {
+                    "name": "Christmas Eve"
                 }
             ],
             "effectSource": "Tier III"
@@ -978,6 +997,9 @@
                 },
                 {
                     "name": "Cherry Blossoms Dancing"
+                },
+                {
+                    "name": "Christmas Eve"
                 }
             ],
             "effectSource": "Tier III"
@@ -1105,6 +1127,13 @@
                 },
                 {
                     "name": "Autumn Moon"
+                },
+                {
+                    "name": "Christmas Eve",
+                    "pickup": true
+                },
+                {
+                    "name": "ZONE Atsushi Murasakibara"
                 }
             ],
             "effectSource": "Tier III"
@@ -1167,6 +1196,10 @@
             "collections": [
                 {
                     "name": "Perfect Kise Collection"
+                },
+                {
+                    "name": "Christmas Eve",
+                    "pickup": true
                 }
             ],
             "effectSource": "Tier III"
@@ -1200,7 +1233,8 @@
                     "name": "Autumn Moon"
                 },
                 {
-                    "name": "ZONE Atsushi Murasakibara"
+                    "name": "ZONE Atsushi Murasakibara",
+                    "pickup": true
                 },
                 {
                     "name": "Purple Paint"
@@ -1348,7 +1382,8 @@
                     "name": "Jason Silver"
                 },
                 {
-                    "name": "ZONE Atsushi Murasakibara"
+                    "name": "ZONE Atsushi Murasakibara",
+                    "pickup": true
                 },
                 {
                     "name": "ZONE Aomine Collection"
@@ -1392,6 +1427,12 @@
                 },
                 {
                     "name": "LAST GAME Akashi"
+                },
+                {
+                    "name": "Christmas Eve"
+                },
+                {
+                    "name": "ZONE Atsushi Murasakibara"
                 }
             ],
             "effectSource": "Tier III"
@@ -1433,6 +1474,12 @@
                 },
                 {
                     "name": "LAST GAME Kagami Collection"
+                },
+                {
+                    "name": "Christmas Eve"
+                },
+                {
+                    "name": "ZONE Atsushi Murasakibara"
                 }
             ],
             "effectSource": "Tier III"
