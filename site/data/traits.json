@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-17",
+    "updated": "2026-12-18",
     "collections": [
         "Akashi Collection",
         "Autumn Moon",
@@ -1184,8 +1184,8 @@
             "tiers": {
                 "II": {
                     "value": "",
-                    "icon": null,
-                    "seenOn": ""
+                    "icon": "images/icons/two-arm-block-ii.webp",
+                    "seenOn": "Christmas Eve No.0030 (icon only)"
                 },
                 "III": {
                     "value": "+2%; +1.5% more after 3s",
