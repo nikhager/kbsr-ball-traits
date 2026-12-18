@@ -32,7 +32,7 @@
         "SP Akashi Collection",
         "Wave Rider",
         "ZONE Aomine Collection",
-        "ZONE Atsushi Murasakibara",
+        "ZONE Atsushi Murasakibara Collection",
         "ZONE Kagami Collection"
     ],
     "traits": [
@@ -89,7 +89,7 @@
                     "name": "ZONE Kagami Collection"
                 },
                 {
-                    "name": "ZONE Atsushi Murasakibara"
+                    "name": "ZONE Atsushi Murasakibara Collection"
                 },
                 {
                     "name": "LAST GAME Murasakibara Peerless"
@@ -157,7 +157,7 @@
                     "name": "Christmas Eve"
                 },
                 {
-                    "name": "ZONE Atsushi Murasakibara"
+                    "name": "ZONE Atsushi Murasakibara Collection"
                 }
             ],
             "effectSource": "Tier III"
@@ -618,7 +618,7 @@
                     "name": "Wave Rider"
                 },
                 {
-                    "name": "ZONE Atsushi Murasakibara"
+                    "name": "ZONE Atsushi Murasakibara Collection"
                 },
                 {
                     "name": "LAST GAME Midorima"
@@ -815,7 +815,7 @@
                     "name": "Kise Collection"
                 },
                 {
-                    "name": "ZONE Atsushi Murasakibara"
+                    "name": "ZONE Atsushi Murasakibara Collection"
                 },
                 {
                     "name": "Christmas Eve"
@@ -987,7 +987,7 @@
                     "name": "Pumpkin Carnival"
                 },
                 {
-                    "name": "ZONE Atsushi Murasakibara"
+                    "name": "ZONE Atsushi Murasakibara Collection"
                 },
                 {
                     "name": "Akashi Collection"
@@ -1031,9 +1031,6 @@
                 },
                 {
                     "name": "Jason Silver"
-                },
-                {
-                    "name": "ZONE Atsushi Murasakibara"
                 },
                 {
                     "name": "LAST GAME Aomine"
@@ -1133,7 +1130,7 @@
                     "pickup": true
                 },
                 {
-                    "name": "ZONE Atsushi Murasakibara"
+                    "name": "ZONE Atsushi Murasakibara Collection"
                 }
             ],
             "effectSource": "Tier III"
@@ -1233,7 +1230,7 @@
                     "name": "Autumn Moon"
                 },
                 {
-                    "name": "ZONE Atsushi Murasakibara",
+                    "name": "ZONE Atsushi Murasakibara Collection",
                     "pickup": true
                 },
                 {
@@ -1382,7 +1379,7 @@
                     "name": "Jason Silver"
                 },
                 {
-                    "name": "ZONE Atsushi Murasakibara",
+                    "name": "ZONE Atsushi Murasakibara Collection",
                     "pickup": true
                 },
                 {
@@ -1432,7 +1429,7 @@
                     "name": "Christmas Eve"
                 },
                 {
-                    "name": "ZONE Atsushi Murasakibara"
+                    "name": "ZONE Atsushi Murasakibara Collection"
                 }
             ],
             "effectSource": "Tier III"
@@ -1479,7 +1476,7 @@
                     "name": "Christmas Eve"
                 },
                 {
-                    "name": "ZONE Atsushi Murasakibara"
+                    "name": "ZONE Atsushi Murasakibara Collection"
                 }
             ],
             "effectSource": "Tier III"
