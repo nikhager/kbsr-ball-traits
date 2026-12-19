@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-18",
+    "updated": "2026-12-19",
     "collections": [
         "Akashi Collection",
         "Autumn Moon",
@@ -1147,7 +1147,7 @@
             "tiers": {
                 "II": {
                     "value": "",
-                    "icon": null,
+                    "icon": "images/icons/stack-intimidation-ii.webp",
                     "seenOn": ""
                 },
                 "III": {
