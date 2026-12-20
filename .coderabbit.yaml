@@ -1,5 +1,6 @@
-# CodeRabbit AI review (free for public repos). Reviews every PR and every
-# push to it, and reads CLAUDE.md (plus REVIEW.md, if added) as the rules.
+# CodeRabbit AI review (free for public repos). Reads CLAUDE.md (plus
+# REVIEW.md, if added) as the rules. Doesn't review automatically while the
+# repo has fewer than 10 stars: comment `@coderabbitai review` on the PR.
 # Tuned to stay quiet: no poems, diagrams, label/reviewer suggestions, and no
 # summary written into the PR description (that's ours to write).
 # Reference: https://docs.coderabbit.ai/reference/configuration
