@@ -18,7 +18,7 @@ No framework, no build step, no dependencies.
 
 ## Why
 
-- **The data is small and changes by hand.** About 33 traits and 28 collections, logged from screenshots. A JSON file that diffs cleanly in a PR beats a database or CMS at this size.
+- **The data is small and changes by hand.** About 33 traits and 33 collections as of Dec 2026, logged from screenshots. A JSON file that diffs cleanly in a PR beats a database or CMS at this size.
 - **Nothing to maintain.** With no build and no packages, there's nothing to upgrade and nothing that breaks when a library changes. Every update is "edit JSON, add icon, merge."
 - **Free, fast and safe.** Static hosting costs nothing, loads instantly and has no server to attack. A strict CSP with Trusted Types is easy to enforce when the page loads almost no outside code.
 - **The validator replaces a schema.** It enforces what a database would: alphabetical, unique collections, valid tiers and tags, icon paths that exist.
