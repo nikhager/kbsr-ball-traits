@@ -52,5 +52,19 @@
             "Bash(npm publish *)",
             "Bash(wrangler deploy*)"
         ]
+    },
+    "hooks": {
+        "PostToolUse": [
+            {
+                "matcher": "Edit|Write|MultiEdit|Bash",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "f=\"$CLAUDE_PROJECT_DIR/scripts/sync_sitemap.py\"; if [ -f \"$f\" ]; then python3 \"$f\" --hook; fi; exit 0",
+                        "timeout": 10
+                    }
+                ]
+            }
+        ]
     }
 }
