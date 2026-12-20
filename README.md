@@ -19,7 +19,7 @@ The game has no public wiki, and trait details only show up in in-game tooltips.
 Most traits are logged. Collection lists and some tier values are still partial and fill in as boxes cycle back into the shop. Missing values show on the page as "Not seen yet" or "Numbers not logged" rather than guesses.
 
 ## How it works
-A static site with no build step and no dependencies, served by Cloudflare Pages from `main`. Changes go through a pull request; every branch gets a preview build, and merging to `main` deploys. Only the `site/` folder is published. The page fetches the trait data and renders the filterable cards with plain JavaScript. Why this stack, and when to move to a framework (Astro, if the site grows into a wiki), is in [`docs/design/stack/`](docs/design/stack/README.md).
+A static site with no build step and no dependencies, served by Cloudflare Pages from `main`. Changes go through a pull request; every branch gets a preview build, and merging to `main` deploys. Only the `site/` folder is published as files, plus one small Cloudflare Pages Function in `functions/` that relays visit counts (see Privacy). The page fetches the trait data and renders the filterable cards with plain JavaScript. Why this stack, and when to move to a framework (Astro, if the site grows into a wiki), is in [`docs/design/stack/`](docs/design/stack/README.md).
 
 ```
 site/                 everything the page loads (the only folder Cloudflare publishes)
@@ -31,6 +31,7 @@ site/                 everything the page loads (the only folder Cloudflare publ
   js/vendor/          third-party scripts (GoatCounter)
   data/traits.json    all trait data: effects, tier values, collections
   images/icons/       trait icons, one per tier (<trait>-ii.webp, <trait>-iii.webp)
+functions/k/v.js      relays visit counts to GoatCounter from this site's own address (server code, not a file)
 scripts/              data checker and asset version tool, with their tests (not published)
 tests/                page code tests, Node's built-in runner (not published)
 docs/design/          design references and decision records (not published)
@@ -44,7 +45,7 @@ Effect text is copied from in-game tooltips on the global server. Where the game
 Corrections and screenshots come in through the two Google Forms linked in the page footer ("Report a correction" and "Send screenshots"), or by email to contact@kbsrlab.com. Log each one with the trait name, tier and ball.
 
 ## Privacy
-The page counts anonymous visits and filter use with [GoatCounter](https://www.goatcounter.com) and Cloudflare Web Analytics: no cookies, no personal data, no cross-site tracking.
+The page counts anonymous visits and filter use with [GoatCounter](https://www.goatcounter.com) and Cloudflare Web Analytics: no cookies, no personal data, no cross-site tracking. Counts go to this site's own address first (`/k/v`), and a small Cloudflare function passes them on to GoatCounter with the visitor's IP address, browser and language, which GoatCounter uses to tell visitors apart, filter out bots and show countries. The function stores nothing.
 
 ## License
 The [MIT License](LICENSE) covers the code in this repository (HTML, CSS, JavaScript), the site's original artwork (the favicon and home-screen icon), and the structure and editorial content of the trait data. It does not cover material from Kuroko's Basketball: Street Rivals: the trait icons in `site/images/icons/` and the in-game tooltip text quoted in `site/data/traits.json` belong to the game's publishers. The GoatCounter script in `site/js/vendor/` keeps its own ISC license.

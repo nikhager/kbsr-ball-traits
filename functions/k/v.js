@@ -13,7 +13,9 @@ export const UPSTREAM = "https://kbsrlab.goatcounter.com/count";
 // Request headers worth forwarding. Cookies and everything else are dropped.
 const FORWARD = ["User-Agent", "Accept-Language", "Referer"];
 
-export async function onRequest({ request }) {
+// Answer the browser right away and send the count in the background: nothing
+// reads the reply, so the visitor never waits on GoatCounter.
+export async function onRequest({ request, waitUntil }) {
     if (request.method !== "GET" && request.method !== "POST") {
         return new Response(null, { status: 405, headers: { Allow: "GET, POST" } });
     }
@@ -32,17 +34,8 @@ export async function onRequest({ request }) {
     }
 
     const search = new URL(request.url).search;
-    try {
-        const upstream = await fetch(UPSTREAM + search, { method: request.method, headers });
-        return new Response(upstream.body, {
-            status: upstream.status,
-            headers: {
-                "Content-Type": upstream.headers.get("Content-Type") || "image/gif",
-                "Cache-Control": "no-store",
-            },
-        });
-    } catch {
-        // Never let a counting failure surface as a page error.
-        return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
-    }
+    // A failed count is dropped quietly; it must never surface as a page error.
+    const send = fetch(UPSTREAM + search, { method: request.method, headers }).catch(() => {});
+    waitUntil(send);
+    return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
 }
