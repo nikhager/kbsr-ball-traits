@@ -18,7 +18,7 @@
 ## Checklist
 
 - [ ] Checks pass locally: `python3 scripts/validate_traits.py`, `python3 -m unittest discover -s scripts`, `node --test tests/*.test.mjs`
-- [ ] `updated` in `site/data/traits.json` set to today (America/Los_Angeles), if data changed
+- [ ] `updated` in `site/data/traits.json` set to today (America/Los_Angeles), if data changed, then `python3 scripts/sync_sitemap.py` run
 - [ ] Checked the preview build; new outside resources added to the CSP in `site/_headers`
 - [ ] Ran `python3 scripts/version_assets.py` if `app.js` or `styles.css` changed (CI checks this)
 - [ ] New icons are 96px WebP crops (icon crops only, no full screenshots)
