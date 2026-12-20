@@ -206,6 +206,35 @@ test("tiers without numbers or icons show the right placeholder", () => {
     assert.deepEqual(vars.map(v => v.find("none").textContent), ["Not seen yet", "Numbers not logged"]);
 });
 
+test("a placeholder icon keeps its tier marked as not seen", () => {
+    // A placeholder is another tier's badge recolored, so its tier hasn't been seen on a ball.
+    const { card } = loadApp();
+    const t = trait({
+        tiers: {
+            II: { value: "", icon: "images/icons/sharp-drive-ii.webp", seenOn: "" },
+            III: { value: "", icon: "images/icons/sharp-drive-iii.webp", seenOn: "", iconNote: "placeholder" },
+        },
+    });
+    const vars = card(t).find("vars").children;
+    assert.deepEqual(vars.map(v => v.find("none").textContent),
+        ["Not seen yet (placeholder icon)", "Numbers not logged"]);
+    assert.equal(vars[0].children[0].attrs.alt, "Sharp Drive tier III icon (placeholder)");
+});
+
+test("a corrected icon renders like any real icon", () => {
+    // "corrected" is a real crop with the tap dimming undone; only "placeholder" changes the card.
+    const { card } = loadApp();
+    const t = trait({
+        tiers: {
+            II: { value: "", icon: "images/icons/sharp-drive-ii.webp", seenOn: "", iconNote: "corrected" },
+            III: { value: "", icon: null, seenOn: "" },
+        },
+    });
+    const vars = card(t).find("vars").children;
+    assert.equal(vars[1].find("none").textContent, "Numbers not logged");
+    assert.equal(vars[1].children[0].attrs.alt, "Sharp Drive tier II icon");
+});
+
 test("tier III shows first (left), then tier II", () => {
     // III is the tier people compare, so it sits on the reading line under the name.
     const { card } = loadApp();

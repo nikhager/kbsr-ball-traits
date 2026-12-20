@@ -96,11 +96,14 @@ function card(t) {
     const vars = ["III","II"].map(tier => {
         const v = t.tiers[tier];
         const img = v.icon
-            ? el("img", { src: v.icon, alt: `${t.name} tier ${tier} icon`, width: "64", height: "64", loading: "lazy" })
+            ? el("img", { src: v.icon, alt: `${t.name} tier ${tier} icon${v.iconNote === "placeholder" ? " (placeholder)" : ""}`, width: "64", height: "64", loading: "lazy" })
             : el("div", { class: "ph", role: "img", "aria-label": `Tier ${tier} not seen yet` });
+        // A placeholder icon is another tier's badge recolored, so that tier is still unseen.
+        const placeholder = v.icon && v.iconNote === "placeholder";
         const val = v.value
             ? el("div", { class: "val" }, v.value)
-            : el("div", { class: "none" }, v.icon ? "Numbers not logged" : "Not seen yet");
+            : el("div", { class: "none" }, placeholder ? "Not seen yet (placeholder icon)"
+                : v.icon ? "Numbers not logged" : "Not seen yet");
         return el("div", { class: "var" }, img, el("span", { class: `tier ${tier}` }, `Tier ${tier}`), val);
     });
     // Keep runs of plain text in one text node (split only around the <mark> and pickup names).
