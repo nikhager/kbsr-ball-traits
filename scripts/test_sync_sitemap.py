@@ -98,6 +98,45 @@ class SyncSitemapTests(unittest.TestCase):
         self.assertIn("can't read sitemap.xml", out)
         self.assertNotIn("Traceback", out)
 
+    def test_hook_syncs_and_tells_claude_to_commit(self):
+        s = self.site("2026-12-19", sitemap("2026-12-01"))
+        code, out = s.run("--hook")
+        self.assertEqual(code, 0, out)
+        ctx = json.loads(out)["hookSpecificOutput"]
+        self.assertEqual(ctx["hookEventName"], "PostToolUse")
+        self.assertIn("site/sitemap.xml", ctx["additionalContext"])
+        self.assertEqual(s.sitemap.read_text(encoding="utf-8"), sitemap("2026-12-19"))
+
+    def test_hook_is_silent_when_in_sync(self):
+        s = self.site("2026-12-19", sitemap("2026-12-19"))
+        self.assertEqual(s.run("--hook"), (0, ""))
+
+    def test_hook_never_fails_on_bad_data(self):
+        xml = sitemap("2026-12-01")
+        s = self.site("Dec 19", xml)
+        self.assertEqual(s.run("--hook"), (0, ""))
+        self.assertEqual(s.sitemap.read_text(encoding="utf-8"), xml)
+
+    def test_hook_leaves_committed_files_alone(self):
+        # A git checkout of a branch whose committed sitemap is stale must not dirty it;
+        # the hook only syncs while traits.json itself has uncommitted edits.
+        s = self.site("2026-12-19", sitemap("2026-12-01"))
+        root = s.sitemap.parent.parent
+        git = ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@example.com"]
+        subprocess.run(git + ["init", "-q"], check=True)
+        subprocess.run(git + ["add", "-A"], check=True)
+        subprocess.run(git + ["commit", "-q", "-m", "x"], check=True)
+        self.assertEqual(s.run("--hook"), (0, ""))
+        self.assertEqual(s.sitemap.read_text(encoding="utf-8"), sitemap("2026-12-01"))
+        (root / "site" / "data" / "traits.json").write_text(json.dumps({"updated": "2026-12-20"}), encoding="utf-8")
+        code, out = s.run("--hook")
+        self.assertIn("2026-12-20", out)
+        self.assertEqual(s.sitemap.read_text(encoding="utf-8"), sitemap("2026-12-20"))
+
+    def test_rejects_check_and_hook_together(self):
+        s = self.site("2026-12-19", sitemap("2026-12-19"))
+        self.assertEqual(s.run("--check", "--hook")[0], 2)
+
     def test_rejects_unknown_arguments(self):
         s = self.site("2026-12-19", sitemap("2026-12-19"))
         self.assertEqual(s.run("--fix")[0], 2)
