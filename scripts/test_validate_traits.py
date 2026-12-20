@@ -89,8 +89,8 @@ class ValidatorTests(unittest.TestCase):
         self.assertFails(bad(lambda d: d.update(updated="Nov 12")), '"updated" must be a YYYY-MM-DD date')
 
     def test_basic_format_updated_date(self):
-        # date.fromisoformat accepts "20261112" on Python 3.11+, but the footer and sitemap need dashes.
         self.assertFails(bad(lambda d: d.update(updated="20261112")), '"updated" must be a YYYY-MM-DD date')
+        self.assertFails(bad(lambda d: d.update(updated="\uff12\uff10\uff12\uff16-11-12")), '"updated" must be a YYYY-MM-DD date')
 
     def test_collections_out_of_order(self):
         self.assertFails(bad(lambda d: d.update(collections=["Nash", "Akashi Collection"])),

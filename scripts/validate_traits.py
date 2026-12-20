@@ -58,7 +58,7 @@ def main():
     updated = data.get("updated", "")
     try:
         # fromisoformat alone also accepts "20261112" (Python 3.11+); the footer and sitemap need dashes.
-        if not isinstance(updated, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", updated):
+        if not isinstance(updated, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", updated):
             raise ValueError(updated)
         date.fromisoformat(updated)
     except (TypeError, ValueError):
