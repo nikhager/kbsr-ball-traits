@@ -117,6 +117,22 @@ class SyncSitemapTests(unittest.TestCase):
         self.assertEqual(s.run("--hook"), (0, ""))
         self.assertEqual(s.sitemap.read_text(encoding="utf-8"), xml)
 
+    def test_hook_leaves_committed_files_alone(self):
+        # A git checkout of a branch whose committed sitemap is stale must not dirty it;
+        # the hook only syncs while traits.json itself has uncommitted edits.
+        s = self.site("2026-12-19", sitemap("2026-12-01"))
+        root = s.sitemap.parent.parent
+        git = ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@example.com"]
+        subprocess.run(git + ["init", "-q"], check=True)
+        subprocess.run(git + ["add", "-A"], check=True)
+        subprocess.run(git + ["commit", "-q", "-m", "x"], check=True)
+        self.assertEqual(s.run("--hook"), (0, ""))
+        self.assertEqual(s.sitemap.read_text(encoding="utf-8"), sitemap("2026-12-01"))
+        (root / "site" / "data" / "traits.json").write_text(json.dumps({"updated": "2026-12-20"}), encoding="utf-8")
+        code, out = s.run("--hook")
+        self.assertIn("2026-12-20", out)
+        self.assertEqual(s.sitemap.read_text(encoding="utf-8"), sitemap("2026-12-20"))
+
     def test_rejects_check_and_hook_together(self):
         s = self.site("2026-12-19", sitemap("2026-12-19"))
         self.assertEqual(s.run("--check", "--hook")[0], 2)

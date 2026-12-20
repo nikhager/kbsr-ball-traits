@@ -14,13 +14,16 @@ No dependencies.
 
 --hook is for the PostToolUse hook in .claude/settings.json, which runs it
 after Claude edits files, so nobody has to remember the sync. It rewrites a
-stale sitemap like the plain run, prints nothing unless it changed the file,
+stale sitemap like the plain run, but only while traits.json has uncommitted
+changes (so a git checkout of an older branch doesn't dirty the sitemap),
+prints nothing unless it changed the file,
 then tells Claude (as hook JSON) to commit site/sitemap.xml. It always exits
 0 so a half-finished edit to traits.json never blocks Claude; CI's --check
 is still the backstop.
 """
 import json
 import re
+import subprocess
 import sys
 from datetime import date
 from pathlib import Path
@@ -37,6 +40,8 @@ def main(argv):
         print(f"error: unknown argument(s) {argv}; usage: sync_sitemap.py [--check | --hook]")
         return 2
     if "--hook" in argv:
+        if not traits_edited():
+            return 0
         lines = []
         try:
             sync(check=False, out=lines.append)
@@ -48,6 +53,18 @@ def main(argv):
             print(json.dumps({"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": note}}))
         return 0
     return sync(check="--check" in argv, out=print)
+
+
+def traits_edited():
+    """True if traits.json differs from HEAD, or if git can't tell (not a repo)."""
+    try:
+        p = subprocess.run(
+            ["git", "-C", str(ROOT), "diff", "--quiet", "HEAD", "--", "site/data/traits.json"],
+            capture_output=True,
+        )
+    except OSError:
+        return True
+    return p.returncode != 0
 
 
 def sync(check, out):
