@@ -193,6 +193,27 @@ test("Found on says None logged yet with no collections", () => {
     assert.equal(card(trait({ collections: [] })).find("cols").textContent, "Found on: None logged yet");
 });
 
+test("every card ends with a Suggest a fix link to the corrections form", () => {
+    const { card } = loadApp();
+    for (const t of [trait(), trait({ collections: [] })]) {
+        const c = card(t);
+        assert.equal(c.find("fix").textContent, `Wrong or missing? Suggest a fix for ${t.name} (opens in a new tab)`);
+        assert.equal(c.find("sr-only").textContent, ` for ${t.name} (opens in a new tab)`);
+        const link = c.find("fix-link");
+        assert.equal(link.tag, "a");
+        assert.match(link.attrs.href, /^https:\/\/docs\.google\.com\/forms\/d\/e\/1FAIpQLScez4vCQPGyj1NFshNoJgY1Z0NA7nBTEA0qNP-B2AhR3uqCTg\/viewform$/);
+        assert.equal(link.attrs.target, "_blank");
+        assert.equal(link.attrs.rel, "noopener");
+    }
+});
+
+test("a card keeps five top-level sections for the subgrid", () => {
+    const { card } = loadApp();
+    const c = card(trait());
+    assert.equal(c.children.length, 5);
+    assert.ok(c.children[4].find("cols") && c.children[4].find("fix"));
+});
+
 test("tiers without numbers or icons show the right placeholder", () => {
     const { card } = loadApp();
     const t = trait({
