@@ -141,7 +141,7 @@ function card(t) {
     // One way to report a gap or error, on every card. It sits inside the last section so the
     // cards' five-row subgrid stays aligned.
     const fix = el("span", { class: "fix" }, "Wrong or missing? ",
-        el("a", { class: "fix-link", href: FIX_FORM, target: "_blank", rel: "noopener" }, "Suggest a fix"));
+        el("a", { class: "fix-link", href: FIX_FORM, target: "_blank", rel: "noopener" }, "Suggest a fix", el("span", { class: "sr-only" }, ` for ${t.name} (opens in a new tab)`)));
     const body = el("div", { class: "body" },
         el("p", { class: "effect" }, t.effect),
         el("p", { class: "src" }, t.effectSource ? `In-game text, ${t.effectSource}` : "Summary. Not seen in game yet"));

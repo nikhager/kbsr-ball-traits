@@ -197,7 +197,8 @@ test("every card ends with a Suggest a fix link to the corrections form", () => 
     const { card } = loadApp();
     for (const t of [trait(), trait({ collections: [] })]) {
         const c = card(t);
-        assert.equal(c.find("fix").textContent, "Wrong or missing? Suggest a fix");
+        assert.equal(c.find("fix").textContent, `Wrong or missing? Suggest a fix for ${t.name} (opens in a new tab)`);
+        assert.equal(c.find("sr-only").textContent, ` for ${t.name} (opens in a new tab)`);
         const link = c.find("fix-link");
         assert.equal(link.tag, "a");
         assert.match(link.attrs.href, /^https:\/\/docs\.google\.com\/forms\/d\/e\/1FAIpQLScez4vCQPGyj1NFshNoJgY1Z0NA7nBTEA0qNP-B2AhR3uqCTg\/viewform$/);
