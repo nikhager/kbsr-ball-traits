@@ -12,7 +12,7 @@ Decision record for how the site is built, and when to change it (Nov 2026). The
 | Tests | Python `unittest` for the scripts; Node's built-in test runner for `app.js`. |
 | Hosting | Cloudflare Pages serves `site/` at kbsrlab.com and deploys on every merge to `main`. No build command. |
 | CI | GitHub Actions ("Checks", PR title), CodeRabbit review, gitleaks. |
-| Analytics | GoatCounter (self-hosted script) and Cloudflare Web Analytics. |
+| Analytics | GoatCounter (self-hosted script; counts go through a Pages Function at `/k/v`, `functions/k/v.js`, so they're first-party) and Cloudflare Web Analytics. |
 
 No framework, no build step, no dependencies.
 
