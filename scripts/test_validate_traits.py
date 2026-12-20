@@ -122,14 +122,26 @@ class ValidatorTests(unittest.TestCase):
             "does not exist")
 
     def test_icon_note_passes(self):
-        for value in ("placeholder", "corrected"):
-            with self.subTest(iconNote=value):
-                code, out = run(bad(lambda d: d["traits"][0]["tiers"]["II"].update(iconNote=value)))
-                self.assertEqual(code, 0, out)
+        def f(d):
+            d["traits"][0]["tiers"]["II"].update(iconNote="corrected")
+            d["traits"][0]["tiers"]["II"].update(value="")
+        code, out = run(bad(f))
+        self.assertEqual(code, 0, out)
+        def g(d):
+            d["traits"][0]["tiers"]["II"].update(iconNote="placeholder", value="")
+        code, out = run(bad(g))
+        self.assertEqual(code, 0, out)
 
     def test_icon_note_unknown_value(self):
-        self.assertFails(bad(lambda d: d["traits"][0]["tiers"]["II"].update(iconNote="recolored")),
-                         "iconNote must be one of ['corrected', 'placeholder']")
+        for value in ("recolored", ["placeholder"], {"a": 1}, None):
+            with self.subTest(iconNote=value):
+                self.assertFails(bad(lambda d: d["traits"][0]["tiers"]["II"].update(iconNote=value)),
+                                 "iconNote must be one of ['corrected', 'placeholder']")
+
+    def test_placeholder_with_value(self):
+        # GOOD's tier II has a value, so marking its icon a placeholder contradicts it.
+        self.assertFails(bad(lambda d: d["traits"][0]["tiers"]["II"].update(iconNote="placeholder")),
+                         "placeholder icon but value is set")
 
     def test_icon_note_without_icon(self):
         self.assertFails(bad(lambda d: d["traits"][0]["tiers"]["III"].update(iconNote="placeholder")),
