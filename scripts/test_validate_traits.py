@@ -121,6 +121,20 @@ class ValidatorTests(unittest.TestCase):
             bad(lambda d: d["traits"][0]["tiers"]["III"].update(icon="images/icons/sharp-drive-iii.webp")),
             "does not exist")
 
+    def test_icon_note_passes(self):
+        for value in ("placeholder", "corrected"):
+            with self.subTest(iconNote=value):
+                code, out = run(bad(lambda d: d["traits"][0]["tiers"]["II"].update(iconNote=value)))
+                self.assertEqual(code, 0, out)
+
+    def test_icon_note_unknown_value(self):
+        self.assertFails(bad(lambda d: d["traits"][0]["tiers"]["II"].update(iconNote="recolored")),
+                         "iconNote must be one of ['corrected', 'placeholder']")
+
+    def test_icon_note_without_icon(self):
+        self.assertFails(bad(lambda d: d["traits"][0]["tiers"]["III"].update(iconNote="placeholder")),
+                         "iconNote set but icon is null")
+
     def test_collection_not_listed(self):
         self.assertFails(bad(lambda d: d["traits"][0]["collections"].append({"name": "Wave Rider"})),
                          "'Wave Rider' is not in the collections list")

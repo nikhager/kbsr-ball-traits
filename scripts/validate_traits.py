@@ -22,8 +22,10 @@ TIERS = ("II", "III")
 TRAIT_KEYS = {"id", "name", "category", "tags", "effect", "effectSource",
               "trainingCamp", "tiers", "collections"}
 TIER_KEYS = {"value", "icon", "seenOn"}
-# Optional keys: "aliases" on a trait, "pickup" on a collection entry.
+# Optional keys: "aliases" on a trait, "pickup" on a collection entry,
+# "iconNote" on a tier.
 COLLECTION_KEYS = {"name", "pickup"}
+ICON_NOTES = {"placeholder", "corrected"}
 
 errors, warnings = [], []
 
@@ -130,6 +132,11 @@ def main():
                 err(f"{label} {tier}: missing keys {sorted(TIER_KEYS - v.keys())}")
                 continue
             icon = v["icon"]
+            if "iconNote" in v:
+                if v["iconNote"] not in ICON_NOTES:
+                    err(f"{label} {tier}: iconNote must be one of {sorted(ICON_NOTES)}")
+                elif icon is None:
+                    err(f"{label} {tier}: iconNote set but icon is null")
             if icon is None:
                 continue
             if not isinstance(icon, str):
