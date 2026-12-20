@@ -5,6 +5,8 @@ const cardTags = tags => SHOTS.every(s => tags.includes(s)) ? ["All shots", ...t
 const state = { tag: "", col: "", q: "" };
 let DATA = null;
 const $ = id => document.getElementById(id);
+// "Report a correction" Google Form (also linked in the footer). No sign-in needed.
+const FIX_FORM = "https://docs.google.com/forms/d/e/1FAIpQLScez4vCQPGyj1NFshNoJgY1Z0NA7nBTEA0qNP-B2AhR3uqCTg/viewform";
 const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // Counts filter use as GoatCounter events on the public page; does nothing where the counter isn't loaded.
 function track(name, tries = 0) {
@@ -58,6 +60,8 @@ function buildControls() {
     // One listener for every "Found on" link. The tapped card stays under the finger
     // while the grid re-renders around it.
     $("grid").addEventListener("click", e => {
+        const fix = e.target.closest("a.fix-link");
+        if (fix) { track("contrib-fix-" + fix.closest("article").id); return; }
         const b = e.target.closest("button.col-link");
         if (!b) return;
         const id = b.closest("article").id;
@@ -134,6 +138,10 @@ function card(t) {
         return out;
     }, []);
     const cols = el("p", { class: "cols" }, el("b", {}, "Found on:"), ...runs);
+    // One way to report a gap or error, on every card. It sits inside the last section so the
+    // cards' five-row subgrid stays aligned.
+    const fix = el("span", { class: "fix" }, "Wrong or missing? ",
+        el("a", { class: "fix-link", href: FIX_FORM, target: "_blank", rel: "noopener" }, "Suggest a fix"));
     const body = el("div", { class: "body" },
         el("p", { class: "effect" }, t.effect),
         el("p", { class: "src" }, t.effectSource ? `In-game text, ${t.effectSource}` : "Summary. Not seen in game yet"));
@@ -145,7 +153,7 @@ function card(t) {
         el("div", { class: "name" }, t.name, ...(aliases.length ? [el("span", { class: "aka" }, `Also called ${aliases.join(", ")}`)] : [])),
         el("div", { class: "vars" }, ...vars),
         body,
-        cols);
+        el("div", { class: "foot" }, cols, fix));
 }
 
 function render() {
