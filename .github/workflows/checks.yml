@@ -15,6 +15,10 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v7
+              with:
+                  # HEAD^1 is the base: main for a PR's merge commit, the previous
+                  # commit for a push to main (PRs are squash-merged).
+                  fetch-depth: 2
             - uses: actions/setup-node@v7
               with:
                   node-version: 22
@@ -23,6 +27,9 @@ jobs:
             - name: Check asset version tags
               if: ${{ !cancelled() }}
               run: python3 scripts/version_assets.py --check
+            - name: Check last-updated date
+              if: ${{ !cancelled() }}
+              run: python3 scripts/stamp_updated.py --check HEAD^1
             - name: Check sitemap lastmod
               if: ${{ !cancelled() }}
               run: python3 scripts/sync_sitemap.py --check
