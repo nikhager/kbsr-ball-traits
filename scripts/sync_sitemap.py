@@ -32,14 +32,21 @@ def main(argv):
 
     try:
         updated = json.loads(TRAITS.read_text(encoding="utf-8")).get("updated", "")
+        # fromisoformat alone also accepts "20261219", which isn't a valid sitemap date.
+        if not isinstance(updated, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", updated):
+            raise ValueError(f"got {updated!r}")
         date.fromisoformat(updated)
     except (OSError, ValueError, AttributeError, TypeError) as e:
         print(f"error: can't read a YYYY-MM-DD \"updated\" date from traits.json: {e}")
         return 1
 
     # newline="" keeps the file's line endings exactly as they are.
-    with open(SITEMAP, encoding="utf-8", newline="") as f:
-        xml = f.read()
+    try:
+        with open(SITEMAP, encoding="utf-8", newline="") as f:
+            xml = f.read()
+    except OSError as e:
+        print(f"error: can't read sitemap.xml: {e}")
+        return 1
     urls = xml.count("<url>")
     stamps = LASTMOD.findall(xml)
     if urls == 0 or len(stamps) != urls:

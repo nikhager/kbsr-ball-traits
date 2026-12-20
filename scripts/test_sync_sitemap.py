@@ -84,6 +84,20 @@ class SyncSitemapTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("YYYY-MM-DD", out)
 
+    def test_fails_on_basic_format_date(self):
+        s = self.site("20261219", sitemap("2026-12-19"))
+        code, out = s.run("--check")
+        self.assertEqual(code, 1)
+        self.assertIn("YYYY-MM-DD", out)
+
+    def test_fails_cleanly_when_sitemap_is_missing(self):
+        s = self.site("2026-12-19", sitemap("2026-12-19"))
+        s.sitemap.unlink()
+        code, out = s.run("--check")
+        self.assertEqual(code, 1)
+        self.assertIn("can't read sitemap.xml", out)
+        self.assertNotIn("Traceback", out)
+
     def test_rejects_unknown_arguments(self):
         s = self.site("2026-12-19", sitemap("2026-12-19"))
         self.assertEqual(s.run("--fix")[0], 2)
