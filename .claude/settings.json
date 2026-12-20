@@ -60,7 +60,7 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "f=\"$CLAUDE_PROJECT_DIR/scripts/sync_sitemap.py\"; if [ -f \"$f\" ]; then python3 \"$f\" --hook; fi; exit 0",
+                        "command": "d=\"$CLAUDE_PROJECT_DIR/scripts\"; if [ -f \"$d/stamp_updated.py\" ]; then python3 \"$d/stamp_updated.py\" --hook; elif [ -f \"$d/sync_sitemap.py\" ]; then python3 \"$d/sync_sitemap.py\" --hook; fi; exit 0",
                         "timeout": 10
                     }
                 ]
