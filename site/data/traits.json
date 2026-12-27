@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-19",
+    "updated": "2026-12-26",
     "collections": [
         "Akashi Collection",
         "Autumn Moon",
@@ -1002,6 +1002,9 @@
                 },
                 {
                     "name": "Christmas Eve"
+                },
+                {
+                    "name": "Jason Silver"
                 }
             ],
             "effectSource": "Tier III"
