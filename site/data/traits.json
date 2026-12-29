@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-26",
+    "updated": "2026-12-28",
     "collections": [
         "Akashi Collection",
         "Autumn Moon",
@@ -697,6 +697,9 @@
                 },
                 {
                     "name": "Campus Rookie"
+                },
+                {
+                    "name": "Autumn Moon"
                 }
             ],
             "effectSource": "Tier III"
@@ -1439,6 +1442,9 @@
                 },
                 {
                     "name": "ZONE Atsushi Murasakibara Collection"
+                },
+                {
+                    "name": "ZONE Aomine Collection"
                 }
             ],
             "effectSource": "Tier III"
